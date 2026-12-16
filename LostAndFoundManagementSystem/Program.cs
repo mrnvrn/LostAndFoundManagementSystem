@@ -1,82 +1,85 @@
-﻿namespace LostAndFoundManagementSystem
+﻿using LostAndFoundBusinessLogic;
+
+namespace LostAndFoundManagementSystem
 {
 
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Lost and Found Management System ==");
-            Console.WriteLine("Enter 1 - for admin login");
-            Console.WriteLine("Enter 2 - to check if your items was found");
-            Console.WriteLine("Enter x - to exit");
+            Console.WriteLine("Welcome to Lost and Found Management System");
+            DisplayOptions;
+            string userInput = Console.ReadLine();
 
-            Console.WriteLine("User input:");
-            string Admin = "202611";
-            string checklogin = Console.ReadLine();
-
-            string claimNumber = "2024";
-            bool Itemfound = false;
-            string itemDescription = "";
-
-            while (checklogin != "x")
+            while (userInput != "x")
             {
-                if (checklogin == "1")
+                if (userInput == "1")
                 {
-                    Console.Write("Enter admin number: ");
-                    string AdminInput = Console.ReadLine();
-
-                    if (Admin == AdminInput)
-
-                        Console.Write("Enter the claim number of the item found: ");
-                    string checkclaimNumber = Console.ReadLine();
-
-
-                    if (checkclaimNumber == claimNumber)
-
-                        Console.Write("Enter item description: ");
-                    itemDescription = Console.ReadLine();
-
-                    Itemfound = true;
-                    Console.WriteLine("Item recorded and marked as found");
+                    ProcessAdminModule();
                 }
-
-                else if (checklogin == "2")
+                else if (userInput == "2")
                 {
-                    Console.Write("Enter your claim number: ");
-                    string studentCheck = Console.ReadLine();
-
-                    if (studentCheck == claimNumber)
-                    {
-                        if (Itemfound)
-                        {
-                            Console.WriteLine($"Your item has been found. Description: {itemDescription}");
-                        }
-
-                        Console.WriteLine("your item was found");
-                        Console.WriteLine("Description:" + itemDescription);
-                    }
-                    else
-                    {
-                        Console.WriteLine("your item has not found yet");
-                    }
-                    Console.Write("ClaimNumber not recognized");
+                    ProcessStudentModule();
                 }
                 else
                 {
-                    Console.WriteLine("Invalid input. Please try again."); 
-                   
+                    Console.WriteLine("Invalid input. Please try again.");
                 }
 
-                Console.WriteLine("Enter 1 - for admin/guard login");
-                Console.WriteLine("Enter 2 - to check if your items was found");
-                Console.WriteLine("Enter x - to exit");
-                Console.WriteLine("User input:");
-                checklogin = Console.ReadLine();
+                DisplayOptions();
+                userInput = Console.ReadLine();
+            }
+        }
+
+        static void DisplayOptions()
+        {
+            Console.WriteLine("Enter 1 - for admin/guard login");
+            Console.WriteLine("Enter 2 - to check if your items was found");
+            Console.WriteLine("Enter x - to exit");
+            Console.Write("User input: ");
+        }
+
+        static void ProcessAdminModule()
+        {
+            AuthenticationLogic businessLogic = new AuthenticationLogic();
+
+            Console.Write("Enter admin number: ");
+            if (!businessLogic.IsAdminNumberCorrect(Console.ReadLine()))
+            {
+                Console.WriteLine("Wrong admin number");
+                return;
+            }
+
+            Console.Write("Enter the claim number of the item found: ");
+            string claimNumber = Console.ReadLine();
+
+            Console.Write("Enter item description: ");
+            string itemDescription = Console.ReadLine();
+
+            if (itemLogicRecordFoundItem(claimNumber, itemDescription))
+            {
+                Console.WriteLine("Item recorded and marked as found");
+            }
+            else
+            {
+                Console.WriteLine("Claim Number is blank or already used");
+            }
+        }
+
+            static void ProcessStudentModule()
+            {
+                Console.Write("Enter your claim number: ");
+                Item item = itemLogic.FindItem(Console.ReadLine());
+
+                if (item != null)
+                {
+                    Console.WriteLine($"Your item has been found. Description: {item.Description}");
+                }
+                else
+                {
+                    Console.WriteLine("No found item for that claim number");
+                }
             }
         }
     }
-}
-
-                        
-
-
+                

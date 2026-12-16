@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="BussinessLogic/BusinessLogic.csproj" />
+  <Project Path="DataLayer/DataLayer.csproj" />
+  <Project Path="LostaAndFoundManagementSystem/LostAndFoundForms.csproj" Id="f9101aff-1a78-4300-81f9-8cae41059512" />
   <Project Path="LostAndFoundManagementSystem/LostAndFoundManagementSystem.csproj" />
 </Solution>

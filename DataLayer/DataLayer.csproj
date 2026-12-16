@@ -6,4 +6,19 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="Admin.cs" />
+    <Compile Remove="AdminDataService.cs" />
+    <Compile Remove="AdminJsonDataService.cs" />
+    <Compile Remove="ItemDataService.cs" />
+    <Compile Remove="ItemJsonDataService.cs" />
+    <Compile Remove="StudentDataService.cs" />
+    <Compile Remove="StudentJsonDataService.cs" />
+    <Compile Remove="UserData.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+  </ItemGroup>
+
 </Project>
