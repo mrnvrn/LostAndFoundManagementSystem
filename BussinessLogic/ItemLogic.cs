@@ -45,5 +45,31 @@ namespace LostAndFoundBusinessLogic
         {
             return dataService.SearchItems(keyword, category, status);
         }
+
+        public string ClaimItem(string claimNumber, string claimantName, string claimantContact, bool ownershipVerified, string releasedBy)
+        {
+            if (string.IsNullOrWhiteSpace(claimNumber))
+                return "Claim number is required. ";
+
+              
+            Item item = dataService.GetItem(claimNumber);
+
+            if (item == null)
+                return "Item not found.";
+
+            if (item.Status == "Claimed")
+                return "Item has already been claimed.";
+
+            if (!ownershipVerified)
+                return "Ownership verification failed. Please provide valid claimant information.";
+
+           if (string.IsNullOrWhiteSpace(claimantName) || string.IsNullOrWhiteSpace(claimantContact))
+                return "Claimant name and contact information are required.";
+
+           bool done = dataService.ClaimItem(claimNumber, claimantName, claimantContact, releasedBy);
+
+            return done ? "Item claimed successfully." : "Failed to claim the item.";
+
+        }
     }
 }

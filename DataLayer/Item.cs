@@ -13,5 +13,6 @@ namespace LostAndFoundData
         public string ClaimantContact { get; set; }
         public DateTime? DateClaimed { get; set; }
         public string ReleasedBy { get; set; }
+        public bool OwnershipVerified { get; set; }
     }
 }

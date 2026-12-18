@@ -146,5 +146,31 @@ namespace LostAndFoundData
 
             return results;
         }
+
+        public bool ClaimItem(string claimNumber, string claimantName, string claimantContact, string releasedBy)
+        {
+        
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                string query = @"UPDATE Items
+                                 SET Status = 'Claimed',
+                                     ClaimantName = @ClaimantName,
+                                     ClaimantContact = @ClaimantContact,
+                                     DateClaimed = GETDATE(),
+                                     ReleasedBy = @ReleasedBy
+                                 WHERE ClaimNumber = @ClaimNumber AND Status = 'Unclaimed'";
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ClaimNumber", claimNumber.Trim());
+                    command.Parameters.AddWithValue("@ClaimantName", claimantName.Trim());
+                    command.Parameters.AddWithValue("@ClaimantContact", claimantContact.Trim());
+                    command.Parameters.AddWithValue("@ReleasedBy", releasedBy);
+
+                    return command.ExecuteNonQuery() > 0;
+                }
+            }
+        }
     }
 }

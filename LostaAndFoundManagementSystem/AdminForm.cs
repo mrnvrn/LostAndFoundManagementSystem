@@ -73,5 +73,10 @@ namespace LostAndFoundForms
         {
 
         }
+
+        private void btnClaim_Click(object sender, EventArgs e)
+        {
+            new ClaimItemForm().ShowDialog();
+        }
     }
 }
